@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="content-page">
+        <h1>Projects</h1>
+        <nav class="project-index" aria-labelledby="project-index-heading">
+            <h2 id="project-index-heading">Jump to a project</h2>
+            <ul>
+                <li><a href="#api-test-automation">OpenWeatherMap API Test Automation Suite</a></li>
+                <li><a href="#readers-writers">C Readers–Writers Program</a></li>
+                <li><a href="#shadow-shift">Shadow Shift</a></li>
+                <li><a href="#fake-news-detector">Fake News Detector Extension</a></li>
+                <li><a href="#task-tracker">Task Tracker CLI</a></li>
+                <li><a href="#job-application-tracker">Job Application Tracker</a></li>
+                <li><a href="#file-encryption">Python File Encryption Tool</a></li>
+            </ul>
+        </nav>
+        <article>
+            <h2 id="api-test-automation">OpenWeatherMap API Test Automation Suite</h2>
+            <p>
+                I built automated tests for weather, forecast, and geocoding endpoints using pytest and
+                Postman/Newman. The tests cover invalid inputs and response schemas, and GitHub Actions
+                runs the regression suite.
+            </p>
+            <ul>
+                <li><a href="https://github.com/Mantix1/api-test-automation-suite">View source on GitHub</a></li>
+                <li><a href="https://github.com/Mantix1/api-test-automation-suite/blob/main/docs/test_case_matrix.md">Read the test case matrix</a></li>
+            </ul>
+        </article>
+        <article>
+            <h2 id="readers-writers">C Readers–Writers Program</h2>
+            <p>
+                A C program for an Operating Systems course at UMass Lowell that uses POSIX threads and
+                semaphores to let readers overlap while writers access the shared area alone.
+            </p>
+            <p>
+                I used one semaphore to protect the reader count and another to control the shared area.
+                The first reader takes the shared lock, and the last reader releases it so a writer can
+                proceed. The program takes configurable thread counts and reports total reads and
+                writes at shutdown.
+            </p>
+            <details>
+                <summary>See two readers overlap in a sample run</summary>
+                <figure>
+                    <figcaption>
+                        Actual output from a run with two reader threads and one writer thread.
+                        Both readers start before either finishes, and the writer starts after both have finished.
+                    </figcaption>
+                    <pre><code>Reader 1 starting to read
+Reader 0 starting to read
+Reader 0 finishing reading
+Reader 1 finishing reading
+Writer 0 starting to write
+Writer 0 finishing writing</code></pre>
+                </figure>
+            </details>
+        </article>
+        <article>
+            <h2 id="shadow-shift">Shadow Shift</h2>
+            <p>
+                A playable 2D platformer prototype in Godot. Tap to build speed and switch between two
+                worlds to dodge obstacles.
+            </p>
+            <p>
+                I built the momentum system, made collisions depend on the active world, and added a
+                wall-hit rule that forces players to rebuild speed. Together, those rules make the
+                timing of each switch matter.
+            </p>
+            <figure class="gameplay-video">
+                <video controls playsinline preload="metadata" aria-label="Shadow Shift gameplay">
+                    <source src="asset/shadow-shift.mp4" type="video/mp4">
+                    Your browser does not support embedded video.
+                </video>
+                <figcaption>Gameplay from the Shadow Shift Godot prototype.</figcaption>
+                <p><a href="asset/shadow-shift.mp4">Open the gameplay video directly</a></p>
+            </figure>
+        </article>
+        <article>
+            <h2 id="fake-news-detector">Fake News Detector Extension</h2>
+            <p>
+                A Chrome extension that sends article text to a local Flask server for classification
+                with a TF-IDF vectorizer and logistic regression model.
+            </p>
+            <ul>
+                <li><a href="https://github.com/Mantix1/FakeNewsDetector">View source and local setup</a></li>
+            </ul>
+        </article>
+        <article>
+            <h2 id="task-tracker">Task Tracker CLI</h2>
+            <p>
+                A Python command-line tool for adding, editing, and deleting tasks and marking them in
+                progress or done. It uses the Python standard library.
+            </p>
+            <ul>
+                <li><a href="https://github.com/Mantix1/Task-Tracker">View source and example commands</a></li>
+            </ul>
+        </article>
+        <article>
+            <h2 id="job-application-tracker">Job Application Tracker</h2>
+            <p>
+                A Python command-line tool to add, list, update, and delete job applications.
+                I save changes to a temporary JSON file before replacing the existing data file.
+            </p>
+            <details>
+                <summary>See a sample terminal session</summary>
+                <figure>
+                    <figcaption>
+                        Actual output with sample data, excerpted after adding an application, updating
+                        its status, and restarting the tracker.
+                    </figcaption>
+                    <pre><code>1. Example Studio | Software Engineer | Applied
+1. Example Studio | Software Engineer | Interview
+1. Example Studio | Software Engineer | Interview</code></pre>
+                </figure>
+            </details>
+        </article>
+        <article>
+            <h2 id="file-encryption">Python File Encryption Tool</h2>
+            <p>
+                A Python command-line tool for a Computer Security course at UMass Lowell. I used PGP-style
+                hybrid encryption: a symmetric key encrypts the file, and public-key encryption
+                protects that key.
+            </p>
+            <p>
+                I encrypted and decrypted both text and binary files, then compared the recovered files
+                with the originals. Both matched.
+            </p>
+        </article>
+        <p><a href="index.html">Back to home</a></p>
+    </main>
+</body>
+</html>
