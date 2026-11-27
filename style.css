@@ -17,8 +17,19 @@ h1 {
     font-size: clamp(1.75rem, 5vw, 3rem);
 }
 
+.portfolio-home {
+    --home-backdrop: #081e18;
+    --pitch-green: #236b45;
+    --pitch-stripe: #1d5e3d;
+    --home-lime: #d9f99d;
+    min-height: 100vh;
+    background: var(--home-backdrop);
+}
+
 .portfolio-intro h1 {
     margin-block-end: 0.5rem;
+    font-size: clamp(2.25rem, 7vw, 4.5rem);
+    letter-spacing: -0.045em;
     line-height: 1.15;
 }
 
@@ -28,7 +39,30 @@ h1 {
 }
 
 .portfolio-intro .portfolio-graduation {
-    color: #d9f99d;
+    color: var(--home-lime);
+}
+
+.portfolio-home #goal-instruction {
+    margin-block: 1.5rem 0.75rem;
+    font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+    .portfolio-home main {
+        display: grid;
+        max-width: 74rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+        align-items: center;
+        gap: clamp(2rem, 4vw, 4rem);
+    }
+
+    .portfolio-intro {
+        text-align: left;
+    }
+
+    .portfolio-home #goal-instruction {
+        margin-block-start: 0;
+    }
 }
 
 .content-page {
@@ -62,6 +96,7 @@ h1 {
 }
 
 .education-page .education-graduation {
+    margin-block-end: 0.5rem;
     color: #d9f99d;
 }
 
@@ -130,8 +165,11 @@ h1 {
     justify-items: center;
     gap: clamp(2rem, 12vw, 7rem);
     padding: clamp(1rem, 5vw, 3rem);
+    border: 1px solid #ffffff35;
     border-radius: 1rem;
-    background: repeating-linear-gradient(#206344 0 3rem, #245c42 3rem 6rem);
+    background:
+        radial-gradient(ellipse at top, #b2f38630, transparent 65%),
+        repeating-linear-gradient(var(--pitch-green) 0 3rem, var(--pitch-stripe) 3rem 6rem);
 }
 
 .goal {
@@ -143,7 +181,7 @@ h1 {
     border: 0.35rem solid #f8fafc;
     border-bottom-width: 0.15rem;
     border-radius: 0.5rem 0.5rem 0 0;
-    background-color: #153b2e;
+    background-color: #103829;
 }
 
 .net {
@@ -160,6 +198,7 @@ h1 {
     position: relative;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    align-items: center;
     gap: 0.75rem;
     margin: 0;
     padding: 0;
@@ -172,21 +211,23 @@ h1 {
     min-height: 3.75rem;
     align-content: center;
     padding: 0.5rem;
-    border: 2px solid #f8fafc;
+    border: 2px solid #a8ccb8;
     border-radius: 0.5rem;
-    background: #f8fafc;
-    color: #102a21;
+    background: #154331;
+    color: #f8fafc;
     font-weight: 700;
 }
 
 a.target:hover {
-    background: #d9f99d;
+    background: #215c43;
 }
 
 .target-primary {
-    background: #d9f99d;
-    border-color: #d9f99d;
+    background: var(--home-lime);
+    border-color: var(--home-lime);
+    color: var(--home-backdrop);
     min-height: 4.25rem;
+    box-shadow: 0 0.25rem 0 #081e18;
 }
 
 a.target-primary:hover {
@@ -194,7 +235,7 @@ a.target-primary:hover {
 }
 
 a.target:focus-visible {
-    outline: 3px solid #d9f99d;
+    outline: 3px solid var(--home-lime);
     outline-offset: 3px;
 }
 

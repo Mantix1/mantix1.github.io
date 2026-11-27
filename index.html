@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-<body>
+<body class="portfolio-home">
     <main>
         <header class="portfolio-intro">
             <h1>Pich Brapei Penh</h1>
@@ -15,18 +15,20 @@
             <p class="portfolio-graduation">Expected graduation · Spring 2027</p>
             <p><a href="https://github.com/Mantix1">Find me on GitHub</a></p>
         </header>
-        <p id="goal-instruction">Shoot where you want to go.</p>
-        <div class="pitch">
-            <div class="goal">
-                <div class="net" aria-hidden="true"></div>
-                <ul class="targets" aria-label="Portfolio targets" aria-describedby="goal-instruction">
-                    <li><a class="target target-primary" href="projects.html">Projects</a></li>
-                    <li><a class="target" href="about.html">About Me</a></li>
-                    <li><a class="target" href="experience.html">Education</a></li>
-                </ul>
+        <nav class="goal-navigation" aria-label="Portfolio navigation" aria-describedby="goal-instruction">
+            <p id="goal-instruction">Shoot where you want to go.</p>
+            <div class="pitch">
+                <div class="goal">
+                    <div class="net" aria-hidden="true"></div>
+                    <ul class="targets">
+                        <li><a class="target target-primary" href="projects.html">Projects</a></li>
+                        <li><a class="target" href="about.html">About Me</a></li>
+                        <li><a class="target" href="experience.html">Education</a></li>
+                    </ul>
+                </div>
+                <span class="ball" aria-hidden="true">⚽</span>
             </div>
-            <span class="ball" aria-hidden="true">⚽</span>
-        </div>
+        </nav>
     </main>
 </body>
 </html>
